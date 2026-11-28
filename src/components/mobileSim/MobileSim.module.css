@@ -1,0 +1,100 @@
+/* 手机端模拟浮层（web-only）：全屏遮罩 + 居中手机壳 + iframe 真实手机布局视口。
+   层级高于设置弹窗（Modal 1000）、低于 Toast（2000）。 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  animation: overlayIn 0.18s ease-out;
+
+  [data-ds-dark-theme] & {
+    background-color: rgba(0, 0, 0, 0.66);
+  }
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 顶栏：标题居左，预设 / 重新加载 / 关闭居右 */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.presetLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.close {
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* 舞台区：空区域点击穿透到遮罩（= 点遮罩关闭），手机壳本身恢复指针事件 */
+.stage {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  overflow: auto;
+  pointer-events: none;
+}
+
+/* 手机壳：黑边圆角 + 阴影（沿旧独立页 .phone），整体 transform 缩放适配窗口高度 */
+.phone {
+  pointer-events: auto;
+  flex-shrink: 0;
+  margin-top: 8px;
+  border: 10px solid #050608;
+  border-radius: 34px;
+  overflow: hidden;
+  background-color: #000;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  transform-origin: top center;
+}
+
+.frame {
+  display: block;
+  border: 0;
+  background-color: #fff;
+}
+
+/* 底部一行极短说明 */
+.hint {
+  padding: 10px 16px 14px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+  user-select: none;
+}

@@ -1,0 +1,281 @@
+/* 权重记忆管理卡：沿用原版设计令牌（MonitorSection/ProviderSection 同款行卡
+   语法 + Settings.module.css 的 galPlayback 卡样式同源参数），无 emoji。 */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--dsw-alias-label-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.statsVal {
+  color: var(--dsw-alias-label-secondary);
+  margin-left: 4px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.2));
+  border-radius: 12px;
+}
+
+.cardTitle {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.sliderLabel {
+  flex: none;
+  min-width: 88px;
+}
+
+.slider {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--dsw-alias-brand-primary, #4c8dff);
+}
+
+.sliderVal {
+  flex: none;
+  min-width: 68px;
+  text-align: right;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.check {
+  accent-color: var(--dsw-alias-brand-primary, #4c8dff);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbarFilters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+/* 类型筛选：v0.2.4 起原生 <select> 换成应用内 Select（深色主题下拉不再白底白字），
+   外观交给 Select 的 field 变体，这里只补布局宽度 */
+.filterSelect {
+  min-width: 96px;
+}
+
+.toolbarActions {
+  display: flex;
+  gap: 8px;
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.formInput {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--dsw-alias-border-secondary);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.formInput:focus-visible {
+  box-shadow: 0 0 0 2px var(--dsw-alias-button-primary-fill);
+}
+
+/* 新增/编辑表单里的类型下拉：宽度交给内容，太短的名字（如「事件」）也要够点 */
+.formSelect {
+  min-width: 88px;
+}
+
+.formInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.formInputName {
+  max-width: 220px;
+}
+
+.formArea {
+  min-height: 56px;
+  padding: 6px 10px;
+  border: 1px solid var(--dsw-alias-border-secondary);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  resize: vertical;
+  outline: none;
+}
+
+.formArea:focus-visible {
+  box-shadow: 0 0 0 2px var(--dsw-alias-button-primary-fill);
+}
+
+.formLabel {
+  flex: none;
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.formActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-secondary);
+  border-radius: 10px;
+}
+
+.rowArchived {
+  opacity: 0.62;
+}
+
+.line1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.badge {
+  flex: none;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-fill-secondary, rgba(127, 140, 170, 0.14));
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.badgePinned {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4c8dff) 18%, transparent);
+  color: var(--dsw-alias-brand-primary, #4c8dff);
+}
+
+.badgeArchived {
+  background: transparent;
+  border: 1px solid var(--dsw-alias-border-secondary);
+  color: var(--dsw-alias-label-secondary);
+}
+
+.badgeModel {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.score {
+  flex: none;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.content {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--dsw-alias-label-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ops {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.empty {
+  padding: 18px 12px;
+  border: 1px dashed var(--dsw-alias-border-secondary);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+  text-align: center;
+}

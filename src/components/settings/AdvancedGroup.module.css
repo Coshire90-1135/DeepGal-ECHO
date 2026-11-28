@@ -1,0 +1,55 @@
+/* v1.0.2：「高级设置」折叠容器——cell 卡同款描边圆角（var(--dsw-alias-*) 变量），
+   默认收起；展开条目区沿用 .cell + .cell 分隔线规则 */
+.advanced {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.2));
+  border-radius: 12px;
+}
+
+.advancedHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+
+.advancedHead:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.advancedTitle {
+  font-weight: 600;
+}
+
+/* 右侧展开/收起箭头：与监控台整段折叠头同款旋转语法 */
+.advancedChevron {
+  flex: none;
+  font-size: 11px;
+  color: var(--dsw-alias-label-secondary);
+  transition: transform 0.15s ease;
+}
+
+.advancedChevronOpen {
+  transform: rotate(90deg);
+}
+
+/* 展开后的条目区：子项是普通 .cell 行卡，无额外样式 */
+.advancedBody {
+  display: flex;
+  flex-direction: column;
+}

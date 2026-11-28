@@ -1,0 +1,142 @@
+/* 测试模式浮层面板（原版 UI 模式）：深底等宽小卡，右上角默认位，可拖动 */
+.panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: rgba(13, 16, 24, 0.94);
+  border: 1px solid rgba(127, 140, 170, 0.35);
+  border-radius: 10px;
+  color: #dfe5ee;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  cursor: grab;
+  /* 触屏拖动：禁掉滚动手势，避免拖动被系统接管成 pointercancel */
+  touch-action: none;
+  border-bottom: 1px solid rgba(127, 140, 170, 0.25);
+}
+
+.head:active {
+  cursor: grabbing;
+}
+
+.headTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.headBtn {
+  flex: none;
+  padding: 1px 8px;
+  font: inherit;
+  font-size: 11px;
+  color: #9aa4b5;
+  background: rgba(127, 140, 170, 0.14);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.headBtn:hover {
+  color: #dfe5ee;
+  background: rgba(127, 140, 170, 0.28);
+}
+
+.body {
+  padding: 8px 10px 10px;
+  max-height: min(62vh, 520px);
+  overflow-y: auto;
+}
+
+/* 舞台隐藏态提示条（测试模式「隐藏舞台」后舞台被卸载、改渲染普通界面）：
+   告诉用户当前是普通聊天界面而不是纯净模式——人设/好感度协议仍在生效 */
+.hiddenHint {
+  margin: 2px 0 8px;
+  padding: 6px 8px;
+  color: #9be0b4;
+  background: rgba(79, 213, 138, 0.12);
+  border: 1px solid rgba(79, 213, 138, 0.35);
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.group {
+  padding: 4px 0 8px;
+}
+
+.group + .group {
+  border-top: 1px dashed rgba(127, 140, 170, 0.22);
+}
+
+.groupTitle {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #8fa2c0;
+  margin: 2px 0 4px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.key {
+  flex: none;
+  width: 118px;
+  color: #8fa2c0;
+}
+
+.val {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #dfe5ee;
+}
+
+.logRow {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.logTime {
+  flex: none;
+  color: #7c88a0;
+  font-variant-numeric: tabular-nums;
+}
+
+.logText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ok {
+  color: #4fd58a;
+}
+
+.fail {
+  color: #ff7d99;
+}
+
+.emptyRow {
+  color: #6f7a8e;
+  padding: 2px 0;
+}

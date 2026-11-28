@@ -1,0 +1,14 @@
+{
+  "appId": "com.dshf.chatbox",
+  "appName": "E.C.H.O.",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "none",
+      "resizeOnFullScreen": false
+    }
+  }
+}

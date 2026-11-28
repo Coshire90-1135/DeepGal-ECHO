@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+reference/
+apk/*.apk
+android/keystore.properties
+android/signing/

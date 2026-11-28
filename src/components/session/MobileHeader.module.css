@@ -1,0 +1,23 @@
+/* v1.1.1：手机端顶栏下移——按钮和标题原先贴死屏幕顶（height 60 + padding
+   12px 10px 4px），现在顶 padding 提到 14px 并叠加安全区（刘海/挖孔避让），
+   height 改 auto 由内容撑开，底部留 8px 呼吸。本文件只被 MobileHeader.tsx
+   （isMobile 才渲染）引用，桌面端 SessionView 的 .header 不受影响。 */
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: auto;
+  padding: calc(14px + env(safe-area-inset-top)) 10px 8px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: var(--dsw-font-s-strong-14);
+  color: var(--dsw-alias-label-primary);
+}

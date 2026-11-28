@@ -1,0 +1,332 @@
+/* 侧栏迷你日历（v0.1.12）：普通视图走中性卡面，Gal 视图换成「学园清新」奶油纸卡。 */
+
+.calendar {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  margin-top: 14px;
+  padding: 9px 9px 7px;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.18));
+  border-radius: 16px;
+  background-color: var(--dsw-specific-sidebar-nav-item-active-accent, rgba(127, 127, 127, 0.06));
+  user-select: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+/* 折叠标题条：整条可点，展开/收起共用；箭头随状态转向（两枚图标切换） */
+.bar {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.bar:hover {
+  background-color: rgba(127, 127, 127, 0.12);
+}
+
+.barButton {
+  width: 100%;
+  padding: 2px 8px;
+}
+
+.headerToggle {
+  flex: 1;
+}
+
+.chevron {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--dsw-alias-label-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 月历本体：展开时轻滑淡入（只用 transform/opacity 的剧场演出） */
+.body {
+  animation: calExpand 0.2s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@keyframes calExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.nav:hover {
+  background-color: rgba(127, 127, 127, 0.14);
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.weekday {
+  text-align: center;
+  font-size: 10px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+}
+
+.day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-primary);
+}
+
+/* 有会话的日期：可点（点它去侧栏定位该天的会话），悬停给一点反馈 */
+.pickable {
+  cursor: pointer;
+}
+
+.pickable:hover {
+  background-color: rgba(127, 127, 127, 0.16);
+}
+
+/* 会话圆点：一天有会话就标一个（多个也只一个）；今天已有圆标不再叠点 */
+.dot {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--dsw-alias-brand-primary, #4c8dff);
+  transform: translateX(-50%);
+}
+
+.out {
+  opacity: 0.32;
+}
+
+.weekend {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.today {
+  background-color: var(--dsw-alias-brand-primary, #4c8dff);
+  color: #fff;
+  font-weight: 600;
+}
+
+.todayBtn {
+  display: block;
+  margin: 6px auto 0;
+  padding: 2px 10px;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.18));
+  border-radius: 100px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- Gal 学园清新 */
+.gal {
+  border-color: #d8e6f5;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fbfdff 0%, #eef5fc 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 2px 10px rgba(91, 138, 201, 0.1);
+  font-family: 'KaiTi', 'STKaiti', 'BiauKai', serif;
+}
+
+.gal .bar {
+  border-radius: 10px;
+}
+
+.gal .bar:hover {
+  background-color: rgba(232, 167, 184, 0.2);
+}
+
+.gal .chevron {
+  color: #5b8ac9;
+}
+
+.gal .title {
+  color: #3d5a85;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.gal .nav {
+  color: #5b8ac9;
+}
+
+.gal .nav:hover {
+  background-color: rgba(232, 167, 184, 0.18);
+}
+
+.gal .weekday {
+  color: #8fa3c0;
+  font-weight: 600;
+}
+
+.gal .day {
+  color: #44536e;
+}
+
+.gal .pickable:hover {
+  background-color: rgba(232, 167, 184, 0.26);
+}
+
+/* Gal 皮肤：会话圆点用蓝粉渐变的小珠子 */
+.gal .dot {
+  background: linear-gradient(135deg, #5b8ac9, #e8a7b8);
+}
+
+.gal .out {
+  opacity: 0.28;
+}
+
+.gal .weekend {
+  color: #e8a7b8;
+}
+
+.gal .today {
+  background: linear-gradient(135deg, #7fb0e8, #e8a7b8);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(91, 138, 201, 0.24);
+}
+
+.gal .todayBtn {
+  border-color: #cfdff2;
+  background: rgba(238, 244, 251, 0.9);
+  color: #5b8ac9;
+}
+
+/* 夜间学园：深色主题下的 Gal 月历（与侧栏同一套深靛+蓝紫+淡粉） */
+:global(body[data-ds-dark-theme]) .gal {
+  border-color: #332c46;
+  background: linear-gradient(160deg, #161320 0%, #12101a 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+:global(body[data-ds-dark-theme]) .gal .bar:hover {
+  background-color: rgba(255, 157, 184, 0.12);
+}
+
+:global(body[data-ds-dark-theme]) .gal .chevron {
+  color: #8d9fe0;
+}
+
+:global(body[data-ds-dark-theme]) .gal .title {
+  color: #d8cfee;
+}
+
+:global(body[data-ds-dark-theme]) .gal .nav {
+  color: #8d9fe0;
+}
+
+:global(body[data-ds-dark-theme]) .gal .nav:hover {
+  background-color: rgba(255, 157, 184, 0.14);
+}
+
+:global(body[data-ds-dark-theme]) .gal .weekday {
+  color: #8d82ab;
+}
+
+:global(body[data-ds-dark-theme]) .gal .day {
+  color: #cdc6e6;
+}
+
+:global(body[data-ds-dark-theme]) .gal .pickable:hover {
+  background-color: rgba(255, 157, 184, 0.18);
+}
+
+:global(body[data-ds-dark-theme]) .gal .dot {
+  background: linear-gradient(135deg, #7f9cff, #ff9db8);
+}
+
+:global(body[data-ds-dark-theme]) .gal .weekend {
+  color: #ff9db8;
+}
+
+:global(body[data-ds-dark-theme]) .gal .today {
+  background: linear-gradient(135deg, #5f83c9, #b06f8f);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(60, 80, 140, 0.4);
+}
+
+:global(body[data-ds-dark-theme]) .gal .todayBtn {
+  border-color: #3a3350;
+  background: rgba(255, 255, 255, 0.06);
+  color: #9db8ff;
+}

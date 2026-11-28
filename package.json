@@ -1,0 +1,85 @@
+{
+  "name": "deepgal-echo",
+  "version": "1.2.3",
+  "description": "DeepGal-E.C.H.O. —— Galgame 风格本地聊天客户端（fork 自 deepseek-ai/chat-demo，MIT）。",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "rspack serve -c rspack.config.ts",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && rspack build -c rspack.config.ts --node-env production",
+    "preview": "node scripts/serve-dist.mjs",
+    "electron": "electron .",
+    "dist:win": "electron-builder --win",
+    "type": "tsc -p tsconfig.json",
+    "lint": "oxlint src rspack.config.ts",
+    "format": "oxfmt --write ."
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.3",
+    "@capacitor/core": "^6.2.3",
+    "@capacitor/keyboard": "^6.0.4",
+    "@capacitor/local-notifications": "^6.1.3",
+    "@types/katex": "^0.16.5",
+    "@types/mdast": "~4.0.3",
+    "@types/prismjs": "^1.26.1",
+    "@types/react": "~18.3.1",
+    "@types/react-dom": "~18.3.0",
+    "clsx": "2.1.1",
+    "fflate": "0.8.3",
+    "idb": "8.0.3",
+    "katex": "0.16.22",
+    "mdast-util-find-and-replace": "3.0.2",
+    "mdast-util-from-markdown": "2.0.3",
+    "mdast-util-gfm": "3.1.0",
+    "mdast-util-math": "3.0.0",
+    "mermaid": "11.10.1",
+    "micromark-extension-gfm": "3.0.0",
+    "micromark-extension-llm-math": "3.1.0",
+    "prismjs": "1.30.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zustand": "4.4.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.3",
+    "@rspack/cli": "2.0.2",
+    "@rspack/core": "2.0.2",
+    "@rspack/dev-server": "2.0.1",
+    "@swc/helpers": "0.5.23",
+    "@types/node": "~20.9.2",
+    "electron": "^45.3.3",
+    "electron-builder": "^26.18.0",
+    "oxfmt": "0.48.0",
+    "oxlint": "1.63.0",
+    "typescript": "7.0.2"
+  },
+  "build": {
+    "appId": "com.dshf.echo",
+    "productName": "E.C.H.O.",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "!node_modules/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "E.C.H.O.-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "E.C.H.O.-Portable-${version}.${ext}"
+    }
+  }
+}

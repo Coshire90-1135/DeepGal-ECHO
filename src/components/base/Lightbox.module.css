@@ -1,0 +1,30 @@
+/* 全屏遮罩：盖过舞台浮层（1400/1500），Toast（2000）保持在其上 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.78);
+  cursor: zoom-out;
+  animation: lightbox-fade 0.16s ease-out;
+}
+
+.image {
+  max-width: min(92vw, 1600px);
+  max-height: 92vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  cursor: default;
+}
+
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

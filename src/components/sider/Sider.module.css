@@ -1,0 +1,818 @@
+.sider {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 261px;
+  height: 100%;
+  padding: 6px 12px 0;
+  border-right: 1px solid var(--dsw-alias-border-l1);
+  background-color: var(--dsw-specific-sidebar-fill);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 48px;
+  margin-bottom: 16px;
+  padding: 15px 0 10px 4px;
+  flex-shrink: 0;
+}
+
+.appName {
+  min-width: 0;
+  padding-left: 4px;
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--dsw-alias-brand-primary);
+}
+
+.newChat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 100px;
+  border: 1px solid rgba(103, 158, 254, 0);
+  background: var(--dsw-alias-button-elevated-fill);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    0 -2px 2px rgba(72, 104, 178, 0.04),
+    0 2px 2px rgba(106, 111, 117, 0.09),
+    0 1px 2px rgba(72, 104, 178, 0.08);
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow:
+      0 4px 4px 0 rgba(72, 104, 178, 0.04),
+      0 -3px 4px 0 rgba(72, 104, 178, 0.04),
+      0 6px 6px 0 rgba(106, 111, 117, 0.1);
+  }
+
+  [data-ds-dark-theme] & {
+    border: none;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.1),
+      0 2px 4px rgba(106, 111, 117, 0.08);
+  }
+}
+
+.newChatIcon {
+  display: flex;
+  margin-right: 6px;
+}
+
+/* 头部右侧按钮组：批量管理 + 收起侧栏 */
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* 会话标题搜索框：位于新对话按钮与月历之间；只搜标题，150ms 防抖 */
+.searchWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 100px;
+  background: var(--dsw-alias-bg-layer-3);
+  transition: border-color 0.15s ease;
+}
+
+.searchWrap:focus-within {
+  border-color: var(--dsw-alias-brand-primary);
+}
+
+.searchIcon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--dsw-alias-label-primary);
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* 清空按钮：常驻占位 + opacity（不用 display:none，避免行内布局抖动） */
+.searchClear {
+  display: flex;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.searchClearShown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 多选操作条：已选 N · 全选/清除 · 删除 · 取消 */
+.bulkBar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.bulkCount {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--dsw-alias-label-secondary);
+  user-select: none;
+}
+
+.bulkAction {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 100px;
+  background: var(--dsw-alias-bg-layer-3);
+  font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.bulkAction:hover:not(:disabled) {
+  background-color: var(--dsw-specific-sidebar-nav-item-hover);
+}
+
+.bulkAction:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.bulkDelete {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+/* 搜索无匹配空态行 */
+.noMatch {
+  padding: 18px 10px;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--dsw-alias-label-tertiary);
+  user-select: none;
+}
+
+.listWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 24px;
+}
+
+.list {
+  height: 100%;
+  margin: 0 -2px;
+  padding: 0 2px;
+  overflow-y: auto;
+  scrollbar-color: var(--scroll-color) transparent;
+}
+
+.section {
+  position: relative;
+  margin-top: 16px;
+  padding-top: 4px;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.sectionHeader {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 2px 10px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-tertiary);
+  background-color: var(--dsw-specific-sidebar-fill);
+  user-select: none;
+}
+
+/* v1.1.0：底部改为纵排（通知铃铛 + 设置），两行条目同款样式 */
+.bottom {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 10px 0 14px;
+}
+
+.settings {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 2px 6px 6px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+
+  &:hover {
+    background-color: var(--dsw-specific-sidebar-nav-item-hover);
+  }
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--dsw-alias-button-primary-fill);
+  }
+}
+
+.settingsIcon {
+  position: relative; /* 未读红点（NotifyHistoryPanel.badge）锚定在图标右上 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.settingsLabel {
+  min-width: 0;
+  margin-left: 4px;
+  overflow: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--dsw-alias-label-primary);
+}
+
+.collapsed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* z 35：舞台覆盖层模式下要压住舞台 shadow :host（z-index:30），否则收起态按钮组
+     会被舞台画布盖住/吞点击；经典聊天模式没有 30 层附近的元素，提到 35 无副作用 */
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0 0 16px;
+  /* 润色（v0.1.8）：收起后按钮组从左侧轻滑入场，与侧栏收合动画衔接 */
+  animation: collapsedIn 0.24s cubic-bezier(0.22, 0.8, 0.3, 1) 0.1s backwards;
+}
+
+@keyframes collapsedIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.collapsedGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 2px;
+  box-sizing: border-box;
+  border-radius: 100px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 800;
+  /* 润色（v0.1.8）：移动端抽屉从左滑入，遮罩同步淡入 */
+  animation: drawerIn 0.26s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.drawerMask {
+  position: absolute;
+  inset: 0;
+  z-index: 799;
+  animation: maskIn 0.2s ease-out;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes maskIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* v0.1.10：撤掉 prefers-reduced-motion 守卫（OS 设置不再越权，见 App.module.css） */
+
+.mobile {
+  width: 300px;
+  max-width: calc(100vw - 48px);
+
+  .listWrap {
+    margin-top: 16px;
+  }
+
+  .searchWrap {
+    height: 40px;
+    margin-top: 10px;
+  }
+
+  .searchInput {
+    font-size: 15px;
+  }
+
+  .bulkCount {
+    font-size: 14px;
+    line-height: 26px;
+  }
+
+  .bulkAction {
+    padding: 4px 11px;
+    font-size: 14px;
+  }
+
+  .sectionHeader {
+    padding: 4px 10px 3px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .bottom {
+    height: auto;
+    padding: 12px 0;
+  }
+
+  .settings {
+    padding: 9px 10px;
+  }
+
+  .settingsIcon {
+    width: auto;
+    height: auto;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .settingsLabel {
+    margin-left: 10px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Galgame 视图变体：学园清新（奶油白/淡蓝底 + 校供蓝白粉白双色）
+ * 固定浅色、颜色全部写死在本作用域内，无视深色主题切换；与深色剧场形成有意对比。
+ * 仅在根节点同时挂有 .gal 时生效，普通聊天视图（无 .gal）零影响。
+ * ------------------------------------------------------------------------- */
+.gal {
+  background: linear-gradient(180deg, #eef4fb 0%, #faf7f2 42%);
+  border-right-color: #e2e8f1;
+  color: #44536e;
+
+  /* 手写感标题：楷体栈 + 放宽字距 */
+  .appName {
+    font-family: 'KaiTi', 'STKaiti', 'BiauKai', serif;
+    letter-spacing: 0.08em;
+    color: #4a7bb5;
+  }
+
+  /* 收起按钮：深色墨水图标，浅底粉蓝悬停 */
+  .top {
+    color: #4a5a76;
+
+    button {
+      color: #4a5a76;
+    }
+
+    button:hover,
+    button:active {
+      background-color: rgba(91, 138, 201, 0.12);
+    }
+  }
+
+  /* 新对话按钮：蓝白渐变胶囊 */
+  .newChat {
+    border: 1px solid rgba(91, 138, 201, 0.25);
+    background: linear-gradient(135deg, #5b8ac9 0%, #7ea6d9 58%, #a7c4e5 100%);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(91, 138, 201, 0.32);
+
+    &:hover {
+      box-shadow: 0 5px 12px rgba(91, 138, 201, 0.4);
+    }
+  }
+
+  /* 搜索框：白纸底 + 奶油蓝描边，楷体 */
+  .searchWrap {
+    border-color: #cfdff2;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .searchWrap:focus-within {
+    border-color: #9db9dd;
+    box-shadow: inset 0 0 0 1px #cfdff2;
+  }
+
+  .searchIcon,
+  .searchClear {
+    color: #8fa3c0;
+  }
+
+  .searchInput {
+    font-family: 'KaiTi', 'STKaiti', 'BiauKai', serif;
+    font-size: 14px;
+    color: #44536e;
+  }
+
+  .searchInput::placeholder {
+    color: #a9b8d0;
+  }
+
+  /* 多选操作条：奶油小胶囊 */
+  .bulkCount {
+    color: #7d8db0;
+  }
+
+  .bulkAction {
+    border-color: #cfdff2;
+    background: rgba(255, 255, 255, 0.85);
+    font-family: 'KaiTi', 'STKaiti', 'BiauKai', serif;
+    color: #4a5a76;
+  }
+
+  .bulkAction:hover:not(:disabled) {
+    background-color: rgba(232, 167, 184, 0.2);
+  }
+
+  .bulkDelete {
+    color: #d24d6d;
+  }
+
+  .list {
+    scrollbar-color: #c3d6ec transparent;
+  }
+
+  /* 日期/分组标题：校供蓝灰、加粗放宽 */
+  .sectionHeader {
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #8fa3c0;
+    background-color: rgba(238, 244, 251, 0.92);
+  }
+
+  /* 会话列表项（SessionItem 的样式在独立 module 中，从 gal 作用域按结构选择）：
+     圆角放大、行距放宽、左内边距为缎带留位。
+     排除 sectionHeader（同为 .section 直接子 div）与重命名 input */
+  .section > div:not([class*='sectionHeader']) {
+    height: 44px;
+    border-radius: 16px;
+    padding-left: 18px;
+    color: #44536e;
+  }
+
+  /* 悬停：淡粉（仅未选中项；[class*='active-'] 对应 rspack localIdentName 下的 SessionItem active 修饰类） */
+  .section > div:not(input):not([class*='sectionHeader']):not([class*='active-']):hover {
+    background-color: rgba(232, 167, 184, 0.22);
+  }
+
+  /* 当前会话：白色学生名牌 + 蓝粉缎带（div 提升一级特异性，压过上方列表项基础规则的 color） */
+  .section > div[class*='active-'] {
+    background-color: #ffffff;
+    color: #3d5a85;
+    font-weight: 600;
+    box-shadow:
+      inset 0 0 0 1px #cfdff2,
+      0 2px 6px rgba(91, 138, 201, 0.14);
+  }
+
+  .section > div[class*='active-']::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    width: 4px;
+    height: 20px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #5b8ac9, #e8a7b8);
+    transform: translateY(-50%);
+  }
+
+  /* 多选已勾选条目：学生名牌同款白底 + 蓝描边 */
+  .section > div[class*='selected-'] {
+    background-color: #ffffff;
+    color: #3d5a85;
+    box-shadow: inset 0 0 0 1px #9db9dd;
+  }
+
+  /* 置顶图钉（SessionItem 模块类，按 localIdentName 结构匹配）：校供蓝 */
+  .section div span[class*='pin-'] {
+    color: #5b8ac9;
+  }
+
+  .section > div[class*='active-'] span[class*='pin-'],
+  .section > div[class*='selected-'] span[class*='pin-'] {
+    color: #3d5a85;
+  }
+
+  /* 多选勾选框：未选淡灰蓝、已选校供蓝 */
+  .section div span[class*='checkbox-'] {
+    color: #a9b8d0;
+  }
+
+  .section div span[class*='checkbox-'][class*='checked-'] {
+    color: #5b8ac9;
+  }
+
+  /* 月历定位闪烁：淡粉覆盖层（SessionItem 的 flash::after 换色） */
+  .section div[class*='flash-']::after {
+    background-color: #e8a7b8;
+  }
+
+  /* 重命名输入框：白底蓝描边 */
+  .section > input {
+    border-color: #9db9dd;
+    background-color: #ffffff;
+    color: #44536e;
+  }
+
+  /* 底部设置入口 */
+  .settings {
+    border-radius: 14px;
+  }
+
+  .settings:hover {
+    background-color: rgba(232, 167, 184, 0.22);
+  }
+
+  .settings:focus-visible {
+    box-shadow: inset 0 0 0 2px #9db9dd;
+  }
+
+  .settingsIcon,
+  .settingsLabel {
+    color: #4a5a76;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 夜间学园（深色主题）：同一个 .gal 作用域的第二套配色。
+ * 浅色奶油纸片在深色界面里会整块发白（用户实测），所以深色不再回落标准令牌，
+ * 而是保留手账性格：深靛底 + 蓝紫描边 + 淡粉点缀，字体/圆角/构图全部沿用。
+ * 选择器固定为 body[data-ds-dark-theme]，浅色规则一条不动。
+ * ------------------------------------------------------------------------- */
+:global(body[data-ds-dark-theme]) .gal {
+  background: linear-gradient(180deg, #12141c 0%, #171226 42%, #141019 100%);
+  border-right-color: #2a2438;
+  color: #cdc6e6;
+
+  .appName {
+    color: #9db8ff;
+  }
+
+  .top {
+    color: #b9aed4;
+
+    button {
+      color: #b9aed4;
+    }
+
+    button:hover,
+    button:active {
+      background-color: rgba(157, 168, 255, 0.14);
+    }
+  }
+
+  .newChat {
+    border: 1px solid rgba(160, 140, 220, 0.35);
+    background: linear-gradient(135deg, #4a6ba8 0%, #6e5f9e 58%, #a25f86 100%);
+    color: #fdf7ff;
+    box-shadow: 0 3px 10px rgba(70, 50, 120, 0.45);
+
+    &:hover {
+      box-shadow: 0 5px 14px rgba(90, 65, 150, 0.55);
+    }
+  }
+
+  .searchWrap {
+    border-color: #332c46;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .searchWrap:focus-within {
+    border-color: #6f5fa8;
+    box-shadow: inset 0 0 0 1px #4a3f68;
+  }
+
+  .searchIcon,
+  .searchClear {
+    color: #8d82ab;
+  }
+
+  .searchInput {
+    color: #d8cfe9;
+  }
+
+  .searchInput::placeholder {
+    color: #6f6688;
+  }
+
+  .bulkCount {
+    color: #9a8fb6;
+  }
+
+  .bulkAction {
+    border-color: #332c46;
+    background: rgba(255, 255, 255, 0.05);
+    color: #cdc6e6;
+  }
+
+  .bulkAction:hover:not(:disabled) {
+    background-color: rgba(255, 157, 184, 0.14);
+  }
+
+  .bulkDelete {
+    color: #ff9db8;
+  }
+
+  .list {
+    scrollbar-color: #3b3352 transparent;
+  }
+
+  .sectionHeader {
+    color: #8d82ab;
+    background-color: rgba(20, 17, 28, 0.92);
+  }
+
+  .section > div:not([class*='sectionHeader']) {
+    color: #cdc6e6;
+  }
+
+  .section > div:not(input):not([class*='sectionHeader']):not([class*='active-']):hover {
+    background-color: rgba(255, 157, 184, 0.14);
+  }
+
+  .section > div[class*='active-'] {
+    background-color: #241d33;
+    color: #e6ddff;
+    box-shadow:
+      inset 0 0 0 1px rgba(160, 140, 220, 0.4),
+      0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .section > div[class*='active-']::before {
+    background: linear-gradient(180deg, #7f9cff, #ff9db8);
+  }
+
+  .section > div[class*='selected-'] {
+    background-color: #241d33;
+    color: #e6ddff;
+    box-shadow: inset 0 0 0 1px #6f5fa8;
+  }
+
+  .section div span[class*='pin-'] {
+    color: #9db8ff;
+  }
+
+  .section > div[class*='active-'] span[class*='pin-'],
+  .section > div[class*='selected-'] span[class*='pin-'] {
+    color: #d8cfe9;
+  }
+
+  .section div span[class*='checkbox-'] {
+    color: #6f6688;
+  }
+
+  .section div span[class*='checkbox-'][class*='checked-'] {
+    color: #9db8ff;
+  }
+
+  .section div[class*='flash-']::after {
+    background-color: #ff9db8;
+  }
+
+  .section > input {
+    border-color: #6f5fa8;
+    background-color: #1b1626;
+    color: #d8cfe9;
+  }
+
+  .settings:hover {
+    background-color: rgba(255, 157, 184, 0.14);
+  }
+
+  .settings:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(160, 140, 220, 0.55);
+  }
+
+  .settingsIcon,
+  .settingsLabel {
+    color: #b9aed4;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 舞台覆盖层模式（task-11）：舞台可见时 App.frame 挂 data-stage-overlay，侧栏整体
+ * 浮在舞台画面上，底色换各自的半透明版（保证压在任意舞台画面上仍可读，不写死
+ * 单一颜色）：
+ *   - 标准深浅色皮肤：sidebar-fill 令牌 color-mix 出 92% 不透明度，随主题自动换色；
+ *   - 学园清新（浅色硬编码系）：奶油渐变的半透明版；
+ *   - 夜间学园（深色硬编码系）：深靛渐变的半透明版。
+ * 右缘描边同步半透明；分层阴影由覆盖层槽（App.module.css .siderSlot）负责。
+ * 移动端抽屉（.mobile）本来就是独立浮层，不参与覆盖层换装。
+ * ------------------------------------------------------------------------- */
+:global([data-stage-overlay]) .sider:not(.mobile) {
+  background-color: color-mix(in srgb, var(--dsw-specific-sidebar-fill) 92%, transparent);
+}
+
+:global([data-stage-overlay]) .gal:not(.mobile) {
+  background: linear-gradient(180deg, rgba(238, 244, 251, 0.9) 0%, rgba(250, 247, 242, 0.9) 42%);
+  border-right-color: rgba(226, 232, 241, 0.9);
+}
+
+:global(body[data-ds-dark-theme] [data-stage-overlay]) .gal:not(.mobile) {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 20, 28, 0.9) 0%,
+    rgba(23, 18, 38, 0.9) 42%,
+    rgba(20, 16, 25, 0.9) 100%
+  );
+  border-right-color: rgba(42, 36, 56, 0.9);
+}

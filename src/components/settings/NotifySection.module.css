@@ -1,0 +1,185 @@
+/* v1.1.0：设置 → 通知（仅 APK 显示）：说明行 + 权限横幅 + 四张技能卡 */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+/* 权限被拒横幅：一行提示 + 去系统设置开启按钮 */
+.permBanner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 30%, transparent);
+  border-radius: 12px;
+  color: var(--dsw-alias-state-error-primary);
+  font-size: 13px;
+  line-height: 20px;
+
+  span {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* v1.1.1：权限管理卡里的精确闹钟状态行（说明文字占满 + 可选引导按钮） */
+.permRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+
+  span {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* 技能卡：与 Gal 演出卡同款描边卡底 */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.2));
+  border-radius: 12px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardText {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rowLabel {
+  flex: none;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.timeInput {
+  box-sizing: border-box;
+  height: var(--ds-control-height, 32px);
+  padding: 0 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  outline: none;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color var(--ds-transition-duration) var(--ds-ease-in-out);
+
+  &:focus {
+    border-color: var(--dsw-alias-brand-primary);
+  }
+}
+
+/* v1.1.2：自定义通知区标题（卡外一行说明） */
+.customHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+/* 自定义卡：事件名/内容文本框（timeInput 同款描边，宽度撑满剩余空间） */
+.textInput {
+  box-sizing: border-box;
+  width: 180px;
+  height: var(--ds-control-height, 32px);
+  padding: 0 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  outline: none;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color var(--ds-transition-duration) var(--ds-ease-in-out);
+
+  &:focus {
+    border-color: var(--dsw-alias-brand-primary);
+  }
+}
+
+/* 发送内容：多行文本域，整行布局（label 在上、域在下） */
+.taskField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.taskInput {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  outline: none;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  resize: vertical;
+  min-height: 64px;
+  transition: border-color var(--ds-transition-duration) var(--ds-ease-in-out);
+
+  &:focus {
+    border-color: var(--dsw-alias-brand-primary);
+  }
+
+  &::placeholder {
+    color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+  }
+}
+
+/* 卡底操作行（删除/试跑按钮靠左，多个按钮自动换行） */
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+}
+/* v1.2.0：状态/说明小块（长文案用浅底卡片，和设置区其他说明区分开） */
+.hintBlock {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background-color: var(--dsw-alias-bg-layer-2);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* 测试/操作按钮行 */
+.testRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

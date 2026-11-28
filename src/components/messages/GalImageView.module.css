@@ -1,0 +1,72 @@
+/* Gal 生图块（测试版）：原版聊天气泡内的占位/错误/成品三态 */
+
+.wrap {
+  margin: 8px 0;
+  max-width: 100%;
+}
+
+.generating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ds-text-secondary, #7b8ca6);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4c8dff;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  border-radius: 10px;
+  border: 1px solid var(--ds-border, rgba(120, 150, 200, 0.3));
+  cursor: zoom-in;
+}
+
+.error {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d26a6a;
+}
+
+.errorHint {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--ds-text-secondary, #7b8ca6);
+}
+
+.note {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b08a4a;
+}
+
+.revised {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ds-text-secondary, #7b8ca6);
+  word-break: break-word;
+}
+
+.missing {
+  font-size: 13px;
+  color: var(--ds-text-secondary, #7b8ca6);
+}

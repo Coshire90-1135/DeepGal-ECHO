@@ -1,0 +1,169 @@
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 9px 6px 9px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+
+  &.active {
+    background-color: var(--dsw-specific-sidebar-nav-item-active-accent);
+    color: var(--dsw-alias-brand-primary-invert);
+  }
+
+  @media (hover: hover) {
+    &:not(.active):hover {
+      background-color: var(--dsw-specific-sidebar-nav-item-hover);
+    }
+
+    &:hover .action,
+    &:focus-within .action,
+    &.active .action {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 18px;
+}
+
+/* 多选模式：已勾选条目用描边 + 淡底区分于普通 hover */
+.selected {
+  background-color: var(--dsw-specific-sidebar-nav-item-hover);
+  box-shadow: inset 0 0 0 1px var(--dsw-alias-brand-primary);
+}
+
+/* 多选勾选框：常驻占位（不用 display:none，避免布局跳动） */
+.checkbox {
+  display: flex;
+  flex-shrink: 0;
+  margin-right: 6px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.checkbox.checked {
+  color: var(--dsw-alias-brand-primary);
+}
+
+/* 置顶图钉：SVG 小钉，跟在标题后、日期角标前 */
+.pin {
+  display: flex;
+  flex-shrink: 0;
+  margin-left: 4px;
+  color: var(--dsw-alias-brand-primary);
+}
+
+/* 角色牌（会话绑定人设）：小号角色名，颜色用角色色，超长截断 */
+.persona {
+  flex-shrink: 1;
+  min-width: 0;
+  margin-left: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  line-height: 16px;
+  opacity: 0.9;
+}
+
+/* 月历定位命中：~1.5s 渐隐的背景闪烁（覆盖层只动 opacity，剧场演出纪律） */
+.flash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--dsw-alias-brand-primary);
+  opacity: 0.28;
+  pointer-events: none;
+  animation: sessionFlash 1.5s ease-out forwards;
+}
+
+@keyframes sessionFlash {
+  from {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* 日历角标：非今天的会话显示 11/14，等宽数字避免列表抖动 */
+.date {
+  flex-shrink: 0;
+  margin-left: 6px;
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--dsw-alias-label-tertiary);
+  opacity: 0.85;
+}
+
+.action {
+  display: flex;
+  flex-shrink: 0;
+  margin-left: 4px;
+  /* 常驻占位、hover 只做淡入：若用 display:none，菜单打开后指针一离开会话项
+     锚点矩形就塌成 (0,0)，Menu 的重定位会把菜单钉到视口左上角（「飞上去」元凶） */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.renameInput {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--dsw-alias-brand-primary);
+  background-color: var(--dsw-specific-input-major);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+@media (hover: none) {
+  .action {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media not all and (min-width: 768px) {
+  .item {
+    height: 44px;
+    padding: 11px 6px 11px 12px;
+    border-radius: 16px;
+    font-size: 16px;
+  }
+
+  .title {
+    line-height: 22px;
+  }
+
+  .date {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .renameInput {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 16px;
+    font-size: 16px;
+  }
+}

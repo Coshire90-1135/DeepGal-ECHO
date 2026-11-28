@@ -1,0 +1,4 @@
+# v1.1.0：electron-winstaller 的构建脚本保持忽略（打包 exe 用不到它的 postinstall），
+# 填 false 让 pnpm 不再每次 add/install 报 ERR_PNPM_IGNORED_BUILDS
+allowBuilds:
+  electron-winstaller: false

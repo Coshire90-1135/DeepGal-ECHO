@@ -1,0 +1,352 @@
+/* 监控台 · 提示词面板：沿用设置区行卡语法，文本域用等宽字体便于对照协议原文 */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--dsw-alias-border-secondary);
+}
+
+.head {
+  display: flex;
+  /* v1.0.2：窄屏防挤压——说明块给足 flex-basis，放不下时按钮组整体换行，面板不横向溢出 */
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* v1.0.2：说明文字独立成块：flex-basis 240px 兜底，窄屏不再被按钮行挤成一字一行竖排 */
+.headText {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+}
+
+.hint {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.groupTitle {
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  border: 1px solid var(--dsw-alias-border-secondary);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-primary, transparent);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.cardHead::-webkit-details-marker {
+  display: none;
+}
+
+.cardHead::before {
+  content: '▸';
+  flex: none;
+  font-size: 10px;
+  color: var(--dsw-alias-label-secondary);
+  transition: transform 0.15s ease;
+}
+
+.card[open] > .cardHead::before {
+  transform: rotate(90deg);
+}
+
+.cardTitle {
+  flex: 1;
+  min-width: 0;
+}
+
+.badge {
+  flex: none;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--dsw-alias-brand-primary, #4d6bfe);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4d6bfe) 12%, transparent);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.cardHint {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.placeholders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.placeholders code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-fill-secondary, rgba(127, 140, 170, 0.14));
+}
+
+.textarea {
+  width: 100%;
+  min-height: 132px;
+  max-height: 300px;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-secondary);
+  border-radius: 8px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-fill-secondary, rgba(127, 140, 170, 0.08));
+  box-sizing: border-box;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--dsw-alias-brand-primary, #4d6bfe);
+}
+
+.cardActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.preview {
+  padding: 10px 12px;
+  border: 1px dashed var(--dsw-alias-border-secondary);
+  border-radius: 10px;
+}
+
+.previewHead {
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.pre {
+  margin: 10px 0 0;
+  max-height: 340px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-fill-secondary, rgba(127, 140, 170, 0.08));
+}
+
+/* ---------------- 顶部操作按钮组 + 实际发送记录（v0.2.x 提示词落盘核对） ---------------- */
+.headActions {
+  display: flex;
+  flex: none;
+  /* v1.0.2：允许换行；margin-left:auto 保证放不下换行时按钮组仍靠右 */
+  flex-wrap: wrap;
+  margin-left: auto;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* 隐藏的导入文件选择器：由「导入提示词」按钮代理触发 */
+.fileInput {
+  display: none;
+}
+
+/* 实际发送记录：与卡片同款描边的独立卡框，列表行信息密度高、核对场景够紧凑 */
+.audit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-secondary);
+  border-radius: 10px;
+}
+
+.auditTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+}
+
+.auditEmpty {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.auditList {
+  display: flex;
+  flex-direction: column;
+}
+
+.auditItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--dsw-alias-border-secondary);
+}
+
+.auditItem:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.auditHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.auditTime {
+  flex: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.auditMeta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--dsw-alias-label-primary);
+}
+
+.auditTag {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.auditTagOk {
+  color: #1a7f37;
+  border-color: color-mix(in srgb, #1a7f37 30%, transparent);
+  background: color-mix(in srgb, #1a7f37 12%, transparent);
+}
+
+.auditTagFail {
+  color: #c62828;
+  border-color: color-mix(in srgb, #c62828 30%, transparent);
+  background: color-mix(in srgb, #c62828 12%, transparent);
+}
+
+.auditBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0 2px 10px;
+  border-left: 2px solid var(--dsw-alias-border-secondary);
+}
+
+.auditBody .pre {
+  margin-top: 0;
+}
+
+.auditTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.auditSectionTitle {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.auditMessages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auditMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.auditRole {
+  flex: none;
+  min-width: 62px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  text-align: center;
+  color: var(--dsw-alias-label-secondary);
+  background: var(--dsw-alias-fill-secondary, rgba(127, 140, 170, 0.14));
+}
+
+.auditMessageText {
+  flex: 1;
+  min-width: 0;
+  max-height: 180px;
+  margin: 0;
+  overflow: auto;
+  word-break: break-word;
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--dsw-alias-label-primary);
+}
+

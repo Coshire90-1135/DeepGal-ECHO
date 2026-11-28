@@ -1,0 +1,131 @@
+/* 启动页：黑底电子屏风 + 等宽终端字体。动画只动 transform/opacity；
+   项目原则：prefers-reduced-motion 不旁路，打字机与光标闪烁照常播放。 */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  /* 压过 Modal(1000)/Toast(2000)：启动期盖住整个应用 */
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #05070d;
+  color: #33ff66;
+  font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+  cursor: pointer;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 0.36s ease;
+}
+
+.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.terminal {
+  width: min(680px, 88vw);
+  padding: 0 16px;
+}
+
+.lines {
+  white-space: pre-wrap;
+  word-break: break-word;
+  /* v0.1.11 反馈放大：终端行 14→18，行高微收保持屏感 */
+  font-size: 18px;
+  line-height: 1.85;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 8px rgb(51 255 102 / 35%);
+}
+
+.greeting {
+  margin-top: 30px;
+  /* v0.1.11 反馈放大：问候 22→28 */
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  color: #b6ffd2;
+  text-shadow: 0 0 12px rgb(51 255 102 / 40%);
+}
+
+/* v1.1.2：TIME 行——当前本地时间，弱化展示（引导行打完即常驻，走秒刷新） */
+.timeLine {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: rgb(51 255 102 / 55%);
+  text-shadow: none;
+}
+
+/* 光标：方块，纯 opacity 阶梯闪烁 */
+.cursor {
+  display: inline-block;
+  width: 0.62em;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: splashBlink 1.06s steps(2, jump-none) infinite;
+}
+
+@keyframes splashBlink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.enterSlot {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.enterButton {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgb(51 255 102 / 60%);
+  color: #33ff66;
+  font: inherit;
+  /* v0.1.11 反馈放大：ENTER 按钮 15→17 */
+  font-size: 17px;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  padding: 12px 40px;
+  cursor: pointer;
+  text-shadow: 0 0 8px rgb(51 255 102 / 35%);
+  /* 显现动画：opacity + transform（位移入场） */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: splashEnterIn 0.28s ease-out forwards;
+}
+
+@keyframes splashEnterIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enterButton:hover,
+.enterButton:focus-visible {
+  background: rgb(51 255 102 / 12%);
+  border-color: #33ff66;
+}
+
+.enterButton:focus-visible {
+  outline: 1px solid #33ff66;
+  outline-offset: 3px;
+}
+
+.enterHint {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: rgb(51 255 102 / 55%);
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- 最小 CSP（加固缺口补齐）：script/style 内联兜 rspack 注入；img 放开远程
+         （站点图标/生图结果/立绘）+ data/blob；connect-src 放开任意 API 主机
+         （供应商 baseUrl 用户可配）；frame-src 'self' 兜本机内嵌页
+         （v1.0.2 手机端模拟器已下线，指令保留作默认加固） -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src *; frame-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>E.C.H.O.</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
